@@ -37,7 +37,7 @@ export function CheckoutSimulator() {
     if (!purchaseAmount || activeCards.length === 0) return;
 
     let merchant;
-    if (selectedMerchant) {
+    if (selectedMerchant && selectedMerchant !== 'custom') {
       const found = SAMPLE_MERCHANTS.find(m => m.name === selectedMerchant);
       merchant = found ? {
         name: found.name,
@@ -97,7 +97,7 @@ export function CheckoutSimulator() {
                 <SelectValue placeholder="Select a merchant" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Custom/Other</SelectItem>
+                <SelectItem value="custom">Custom/Other</SelectItem>
                 {SAMPLE_MERCHANTS.map((merchant) => (
                   <SelectItem key={merchant.name} value={merchant.name}>
                     {merchant.name}
@@ -107,7 +107,7 @@ export function CheckoutSimulator() {
             </Select>
           </div>
 
-          {(!selectedMerchant || selectedMerchant === '') && (
+          {(!selectedMerchant || selectedMerchant === '' || selectedMerchant === 'custom') && (
             <div className="space-y-2 md:col-span-2">
               <label className="text-sm font-medium text-card-foreground">Category</label>
               <Select value={customCategory} onValueChange={setCustomCategory}>
